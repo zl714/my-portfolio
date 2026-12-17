@@ -116,6 +116,8 @@
         .project-inner { border: 2px dashed var(--stitch); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
         .shot { height: 170px; border-radius: 6px; overflow: hidden; background: var(--plate); }
         .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+        .shot.photo { height: 200px; }
+        .shot.photo img { object-position: center; }
         .plate { height: 170px; border-radius: 6px; background: var(--ground); padding: 8px; display: flex; }
         .plate-inner { flex: 1; border: 2px dashed rgba(243,235,216,0.55); border-radius: 4px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; color: var(--cream); }
         .plate-kind { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
@@ -225,7 +227,7 @@
             </div>
             <div class="about">
                 <h2>About me</h2>
-                <p>I'm from Acworth, Georgia. For six years I've handled the operations side of a family business: taking orders, juggling an outside vendor, making deliveries and chasing new accounts. Two seasons a year I also run a youth baseball program. In between, I finished a computer science degree at Southern New Hampshire University, summa cum laude with a 3.97 GPA.</p>
+                <p>I'm from Acworth, Georgia. For six years I've handled the operations side of a family business: taking orders, juggling an outside vendor, making deliveries and chasing new accounts. Two seasons a year I also run a youth baseball program. In between, I finished a computer science degree at Southern New Hampshire University, summa cum laude with a 3.97 GPA. I've been admitted to Kennesaw State's master's program in Intelligent Robotic Systems.</p>
                 <p>I want a role where coordination and follow through matter, on programs that matter. I'm a U.S. citizen and willing to obtain a security clearance.</p>
             </div>
         </section>
@@ -241,13 +243,11 @@
             <div class="group-label">Hardware</div>
             <div class="projects">
                 <article class="project"><div class="project-inner">
-                    <div class="plate" aria-hidden="true"><div class="plate-inner">
-                        <div class="plate-kind">Handheld · listen only</div>
-                        <div class="plate-parts">ESP32 · NRF24L01+ · CC1101 · OLED · LiPo</div>
-                    </div></div>
+                    <div class="shot photo"><img src="/assets/nexus.jpg" alt="NEXUS on the bench: an ESP32 board wired by hand on green perfboard, with two radio modules and their antennas" width="960" height="600" loading="lazy"></div>
                     <h3>NEXUS</h3>
-                    <p>An ESP32 handheld that monitors 2.4 GHz and sub GHz radio traffic, listen only. I picked the parts, wired the power and charging, and bench tested every radio module. A 3D printed enclosure is next.</p>
-                    <div class="tags"><span class="tag">ESP32</span><span class="tag">2.4 GHz</span><span class="tag">Sub GHz</span><span class="tag">Arduino</span></div>
+                    <p>A handheld I built around an ESP32 that watches 2.4 GHz and sub GHz radio traffic. It only listens. I picked every part, wired it by hand on perfboard, and tested each radio, the screen, the speaker and the battery charging on the bench. A 3D printed case is next.</p>
+                    <div class="tags"><span class="tag">ESP32</span><span class="tag">NRF24L01+</span><span class="tag">CC1101</span><span class="tag">Soldering</span><span class="tag">Arduino</span></div>
+                    <div class="links"><a href="/assets/nexus-radios.jpg" target="_blank" rel="noopener">Radio side</a><a href="/assets/nexus-power-audio.jpg" target="_blank" rel="noopener">Power and audio</a><a href="/assets/nexus-battery.jpg" target="_blank" rel="noopener">Battery side</a></div>
                 </div></article>
 
                 <article class="project"><div class="project-inner">
@@ -262,17 +262,25 @@
 
                 <article class="project"><div class="project-inner">
                     <div class="plate" aria-hidden="true"><div class="plate-inner">
-                        <div class="plate-kind">Camera tracker</div>
-                        <div class="plate-parts">Raspberry Pi · YOLO · pan and tilt servos</div>
+                        <div class="plate-kind">Follow camera</div>
+                        <div class="plate-parts">Raspberry Pi 5 · Arducam pan and tilt · YOLO</div>
                     </div></div>
-                    <h3>Raspberry Pi target tracker</h3>
-                    <p>A camera system that spots targets with a YOLO model, estimates how they're moving and steers pan and tilt servos to follow them. It also runs in simulation, with automated tests, telemetry and a browser dashboard.</p>
-                    <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">pytest</span></div>
+                    <h3>AutoCam</h3>
+                    <p>A camera that follows whatever you point it at, like a ball or a person. A YOLO model finds the target, the code predicts where it's heading, and the pan and tilt motors keep it in frame. It also runs in simulation, with automated tests and a live browser dashboard. Next I'm putting it on a drone so it can follow a person on its own.</p>
+                    <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">YOLO</span><span class="tag">pytest</span></div>
                 </div></article>
             </div>
 
             <div class="group-label">Software</div>
             <div class="projects">
+                <article class="project"><div class="project-inner">
+                    <div class="shot"><img src="/assets/packet.jpg" alt="Packet home screen showing the mission of the day, an A+ scenario about a phone with no SIM" width="960" height="600" loading="lazy"></div>
+                    <h3>Packet</h3>
+                    <p>A study app for CompTIA A+, Network+ and Security+, built for people who lose focus in long courses. Every day is one short mission from a real help desk or security scenario, with instant feedback. It also has a hacking track in a safe practice terminal and a coding interview track.</p>
+                    <div class="tags"><span class="tag">Next.js</span><span class="tag">Vercel</span><span class="tag">Security+</span></div>
+                    <div class="links"><a href="https://packet-study.vercel.app/" target="_blank" rel="noopener">Try it</a></div>
+                </div></article>
+
                 <article class="project"><div class="project-inner">
                     <div class="shot"><img src="/assets/crime-map.jpg" alt="Atlanta Crime Map showing incidents as colored bubbles over a dark city map" width="960" height="600" loading="lazy"></div>
                     <h3>Atlanta Crime Map</h3>
